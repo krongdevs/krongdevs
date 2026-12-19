@@ -48,7 +48,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/[0.07] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Released under the{" "}
+            © {siteConfig.copyrightYear} {siteConfig.name}. Released under the{" "}
             <span className="font-mono text-slate-300">{siteConfig.license}</span>.
           </p>
           <p className="font-mono text-slate-500">github.com/nokorlabs</p>

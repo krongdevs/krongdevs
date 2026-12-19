@@ -31,6 +31,7 @@ export const siteConfig = {
   description:
     "Self-hosted, open-source identity, CI/CD, and security tools crafted for modern engineering teams.",
   location: "Phnom Penh, Cambodia",
+  copyrightYear: 2026,
   license: "MIT License",
   githubOrgUrl: "https://github.com/nokorlabs",
   communityUrl: "https://github.com/orgs/nokorlabs/discussions",

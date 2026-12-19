@@ -1,3 +1,4 @@
+import { Background3D } from "@/components/Background3D";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsBentoGrid } from "@/components/ProjectsBentoGrid";
@@ -14,10 +15,13 @@ export default function HomePage() {
     <div className="relative flex min-h-screen flex-col bg-[#070B14] text-slate-50">
       <StructuredData />
 
+      {/* Interactive WebGL 3D infrastructure background */}
+      <Background3D />
+
       {/* Subtle architectural grid backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-krong-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_65%,transparent_100%)]"
+        className="pointer-events-none fixed inset-0 z-0 bg-krong-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_65%,transparent_100%)]"
       />
 
       <Navbar />

@@ -11,14 +11,11 @@ export interface FeaturePillar {
   meta: string;
 }
 
-export interface EcosystemTarget {
+export interface EcosystemItem {
   id: string;
   label: string;
   badge: string;
-  summary: string;
-  snippetLabel: string;
-  snippet: string;
-  iconName: "container" | "package" | "blocks" | "terminal";
+  iconName: "container" | "package" | "blocks" | "layers";
 }
 
 export const siteConfig = {
@@ -36,11 +33,10 @@ export const siteConfig = {
   githubOrgUrl: "https://github.com/nokorlabs",
   communityUrl: "https://github.com/orgs/nokorlabs/discussions",
   starCount: "1.4k",
-  heroCommand: "docker pull ghcr.io/nokorlabs/angkorgate:latest",
   navItems: [
     { label: "Projects", href: "#projects" },
-    { label: "Stack", href: "#stack" },
-    { label: "Docs", href: "#docs" },
+    { label: "Why Nokor", href: "#why-nokor" },
+    { label: "Ecosystem", href: "#ecosystem" },
     { label: "Community", href: "#community" },
   ] satisfies NavItem[],
 };
@@ -60,7 +56,7 @@ export const featurePillars: FeaturePillar[] = [
     description:
       "Transparent codebases, clean architectures, and community-driven roadmaps under github.com/nokorlabs.",
     iconName: "git-branch",
-    meta: "mit licensed · public rfcs",
+    meta: "mit licensed · open source",
   },
   {
     id: "security-first",
@@ -72,41 +68,29 @@ export const featurePillars: FeaturePillar[] = [
   },
 ];
 
-export const ecosystemTargets: EcosystemTarget[] = [
+export const ecosystemItems: EcosystemItem[] = [
   {
     id: "ghcr",
     label: "ghcr.io/nokorlabs/*",
-    badge: "OCI Registry",
-    summary: "Signed multi-arch container images (amd64 & arm64) published automatically on every release tag.",
-    snippetLabel: "Container Pull",
-    snippet: "docker pull ghcr.io/nokorlabs/angkorgate:latest",
+    badge: "Container Registry",
     iconName: "container",
   },
   {
     id: "npm",
     label: "@nokorlabs/*",
-    badge: "SDK & Packages",
-    summary: "Strictly typed TypeScript SDKs, OIDC middleware, and cryptographic client primitives.",
-    snippetLabel: "Package Install",
-    snippet: "pnpm add @nokorlabs/sdk",
+    badge: "Open Packages",
     iconName: "package",
   },
   {
     id: "helm",
     label: "Kubernetes / Helm Ready",
     badge: "Cloud Native",
-    summary: "Production Helm charts tuned for k3s and managed Kubernetes with readiness probes and HPA.",
-    snippetLabel: "Helm Install",
-    snippet: "helm install angkorgate oci://ghcr.io/nokorlabs/charts/angkorgate",
     iconName: "blocks",
   },
   {
     id: "compose",
     label: "Docker Compose",
-    badge: "Quickstart",
-    summary: "Single-command local and homelab stacks with PostgreSQL, Redis, and TLS reverse proxy.",
-    snippetLabel: "Compose Up",
-    snippet: "curl -fsSL https://nokorlabs.org/compose.yml -o compose.yml && docker compose up -d",
-    iconName: "terminal",
+    badge: "Self-Hosted",
+    iconName: "layers",
   },
 ];

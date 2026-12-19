@@ -11,12 +11,9 @@ export interface NokorProject {
   featured?: boolean;
   status: ProjectStatus;
   stack: string[];
+  features: string[];
+  websiteUrl?: string;
   githubUrl: string;
-  docsAnchor: string;
-  imagePull?: string;
-  highlights: string[];
-  quickstartCommand: string;
-  architectureNote: string;
 }
 
 export const projects: NokorProject[] = [
@@ -27,22 +24,18 @@ export const projects: NokorProject[] = [
     category: "Identity & Access Management (IAM)",
     tagline: "One Gateway. Every Identity.",
     description:
-      "Open-source IAM platform with OAuth 2.0, OIDC, SSO, Passkeys/WebAuthn (FIDO2), MFA/TOTP, RBAC, and a self-service /account portal.",
+      "Open-source IAM platform built for modern authentication, single sign-on, and fine-grained access control.",
     featured: true,
     status: "Active",
     stack: ["Next.js", "NestJS", "PostgreSQL", "Redis"],
-    githubUrl: "https://github.com/nokorlabs/angkorgate",
-    docsAnchor: "#docs",
-    imagePull: "ghcr.io/nokorlabs/angkorgate:latest",
-    highlights: [
-      "OAuth 2.0 / OIDC Authorization Server with PKCE",
-      "Passkeys & WebAuthn (FIDO2) passwordless login",
-      "Granular RBAC policies & session introspection",
-      "Built-in self-service /account security portal",
+    features: [
+      "OAuth 2.0, OIDC & centralized SSO",
+      "Passkeys / WebAuthn (FIDO2) & MFA/TOTP",
+      "Fine-grained RBAC & session control",
+      "Self-service /account security portal",
     ],
-    quickstartCommand: "docker pull ghcr.io/nokorlabs/angkorgate:latest",
-    architectureNote:
-      "Stateless edge JWT validation backed by Redis session revocation and PostgreSQL multi-tenant schema isolation.",
+    websiteUrl: "https://angkorgate.nokorlabs.org",
+    githubUrl: "https://github.com/nokorlabs/angkorgate",
   },
   {
     id: "cheybuild",
@@ -55,17 +48,13 @@ export const projects: NokorProject[] = [
     featured: false,
     status: "Active",
     stack: ["Visual Builder", "Jenkins", "Docker"],
-    githubUrl: "https://github.com/nokorlabs/cheybuild",
-    docsAnchor: "#docs",
-    imagePull: "ghcr.io/nokorlabs/cheybuild:latest",
-    highlights: [
-      "Node-graph pipeline canvas with live stage validation",
-      "Deterministic declarative Jenkinsfile AST compiler",
-      "Pre-wired Docker buildx, Trivy scan & deploy blocks",
+    features: [
+      "Drag-and-drop visual pipeline canvas",
+      "Production-ready Jenkinsfile generation",
+      "Reusable Docker build & deploy stages",
     ],
-    quickstartCommand: "docker pull ghcr.io/nokorlabs/cheybuild:latest",
-    architectureNote:
-      "Compiles visual DAG graphs directly into clean, idiomatic declarative Groovy Jenkinsfiles with zero lock-in.",
+    websiteUrl: "https://cheybuild.nokorlabs.org",
+    githubUrl: "https://github.com/nokorlabs/cheybuild",
   },
   {
     id: "bonteay",
@@ -79,16 +68,12 @@ export const projects: NokorProject[] = [
     featured: false,
     status: "In Development",
     stack: ["Zero-Knowledge", "AES-256-GCM", "Argon2id"],
-    githubUrl: "https://github.com/nokorlabs/bonteay",
-    docsAnchor: "#docs",
-    imagePull: "ghcr.io/nokorlabs/bonteay:edge",
-    highlights: [
-      "Client-side vault encryption before any byte leaves device",
-      "Shared team folders with envelope key wrapping",
-      "Audit trail & emergency break-glass access policies",
+    features: [
+      "Client-side zero-knowledge vault encryption",
+      "Team & personal credential sharing",
+      "Self-hosted sovereign secrets storage",
     ],
-    quickstartCommand: "git clone https://github.com/nokorlabs/bonteay.git",
-    architectureNote:
-      "Server stores only authenticated ciphertext blobs; master key derivation remains strictly in client memory.",
+    websiteUrl: "https://bonteay.nokorlabs.org",
+    githubUrl: "https://github.com/nokorlabs/bonteay",
   },
 ];

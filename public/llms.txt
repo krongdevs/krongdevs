@@ -1,23 +1,23 @@
-# Nokor Labs
+# KrongDevs
 
 > Self-hosted, open-source identity, CI/CD, and zero-knowledge security infrastructure crafted for modern engineering teams. Built in Phnom Penh, Cambodia and licensed under MIT.
 
-- Organization: Nokor Labs (nokorlabs)
-- GitHub: https://github.com/nokorlabs
-- Community Discussions: https://github.com/orgs/nokorlabs/discussions
+- Organization: KrongDevs (krongdevs)
+- GitHub: https://github.com/krongdevs
+- Community Discussions: https://github.com/orgs/krongdevs/discussions
 - Origin: Phnom Penh, Cambodia
 - License: MIT License
 
 ## Flagship Open-Source Projects
 
-- [AngkorGate](https://angkorgate.nokorlabs.org): Open-source Identity & Access Management (IAM) platform. Features OAuth 2.0, OIDC, centralized SSO, Passkeys / WebAuthn (FIDO2), MFA/TOTP, fine-grained RBAC, and a self-service `/account` portal. Stack: Next.js, NestJS, PostgreSQL, Redis. Repository: https://github.com/nokorlabs/angkorgate
-- [CheyBuild](https://cheybuild.nokorlabs.org): No-code drag-and-drop visual CI/CD pipeline builder that generates production-ready Jenkinsfile configurations. Stack: Visual Builder, Jenkins, Docker. Repository: https://github.com/nokorlabs/cheybuild
-- [Bonteay (បន្ទាយ)](https://bonteay.nokorlabs.org): Open-source zero-knowledge password and secrets manager inspired by Keeper, built for secure team and personal vaults. Status: In Development. Stack: Zero-Knowledge, AES-256-GCM, Argon2id. Repository: https://github.com/nokorlabs/bonteay
+- [AngkorGate](https://angkorgate.krongdevs.org): Open-source Identity & Access Management (IAM) platform. Features OAuth 2.0, OIDC, centralized SSO, Passkeys / WebAuthn (FIDO2), MFA/TOTP, fine-grained RBAC, and a self-service `/account` portal. Stack: Next.js, NestJS, PostgreSQL, Redis. Repository: https://github.com/krongdevs/angkorgate
+- [CheyBuild](https://cheybuild.krongdevs.org): No-code drag-and-drop visual CI/CD pipeline builder that generates production-ready Jenkinsfile configurations. Stack: Visual Builder, Jenkins, Docker. Repository: https://github.com/krongdevs/cheybuild
+- [Bonteay (បន្ទាយ)](https://bonteay.krongdevs.org): Open-source zero-knowledge password and secrets manager inspired by Keeper, built for secure team and personal vaults. Status: In Development. Stack: Zero-Knowledge, AES-256-GCM, Argon2id. Repository: https://github.com/krongdevs/bonteay
 
 ## Key Engineering Principles
 
 - **Self-Host Anywhere**: Deployable via Docker, Docker Compose, Kubernetes (k3s/Helm), or bare metal with zero vendor lock-in.
-- **Open by Default**: Transparent MIT-licensed codebases and community roadmaps under github.com/nokorlabs.
+- **Open by Default**: Transparent MIT-licensed codebases and community roadmaps under github.com/krongdevs.
 - **Security First**: Built on WebAuthn/FIDO2, RBAC, and zero-knowledge cryptographic architecture.
 
 ## Maintainers & Team

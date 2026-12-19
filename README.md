@@ -1,13 +1,13 @@
-# Nokor Labs
+# KrongDevs
 
-Official open-source organization website for **Nokor Labs** (`github.com/nokorlabs`) — building self-hosted DevOps, identity, CI/CD, and zero-knowledge security infrastructure crafted with Khmer heritage naming.
+Official open-source organization website for **KrongDevs** (`github.com/krongdevs`) — building self-hosted DevOps, identity, CI/CD, and zero-knowledge security infrastructure crafted with Khmer heritage naming.
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router) & React 19
 - **Language**: TypeScript (strict)
 - **Styling**: Tailwind CSS v4 + shadcn/ui-style primitives (`class-variance-authority`, `tailwind-merge`)
-- **Motion & Icons**: Framer Motion, Lucide React, Sonner toasts
+- **Motion & Icons**: Framer Motion, Lucide React
 
 ## Flagship Projects
 

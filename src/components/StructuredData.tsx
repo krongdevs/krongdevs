@@ -12,11 +12,11 @@ export function StructuredData() {
         "@type": "Organization",
         "@id": `${baseUrl}/#organization`,
         name: siteConfig.name,
-        alternateName: ["nokorlabs", "នគរ ឡែបស៍"],
+        alternateName: ["krongdevs", "ក្រុងដេវស៍"],
         url: baseUrl,
         logo: {
           "@type": "ImageObject",
-          url: `${baseUrl}/nokorlabs-logo.png`,
+          url: `${baseUrl}/krongdevs-logo.png`,
           width: 512,
           height: 512,
         },
@@ -65,7 +65,7 @@ export function StructuredData() {
       {
         "@type": "ItemList",
         "@id": `${baseUrl}/#projects`,
-        name: "Nokor Labs Open-Source Projects",
+        name: "KrongDevs Open-Source Projects",
         numberOfItems: projects.length,
         itemListElement: projects.map((project, index) => ({
           "@type": "ListItem",

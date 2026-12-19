@@ -1,5 +1,6 @@
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { teamMembers } from "@/data/team";
 
 export function StructuredData() {
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
@@ -24,6 +25,14 @@ export function StructuredData() {
           "@type": "Place",
           name: siteConfig.location,
         },
+        member: teamMembers.map((m) => ({
+          "@type": "Person",
+          name: m.name,
+          alternateName: `@${m.handle}`,
+          jobTitle: m.role,
+          url: m.githubUrl,
+          sameAs: [m.githubUrl],
+        })),
         sameAs: [siteConfig.githubOrgUrl, siteConfig.communityUrl],
       },
       {

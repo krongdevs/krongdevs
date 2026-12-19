@@ -19,3 +19,7 @@
 - **Self-Host Anywhere**: Deployable via Docker, Docker Compose, Kubernetes (k3s/Helm), or bare metal with zero vendor lock-in.
 - **Open by Default**: Transparent MIT-licensed codebases and community roadmaps under github.com/nokorlabs.
 - **Security First**: Built on WebAuthn/FIDO2, RBAC, and zero-knowledge cryptographic architecture.
+
+## Maintainers & Team
+
+- **Heng Kakada (@whospiko)** — Founder · Full-Stack & DevOps Engineer ([GitHub](https://github.com/whospiko))

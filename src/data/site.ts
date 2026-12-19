@@ -44,6 +44,7 @@ export const siteConfig = {
     { label: "Projects", href: "#projects" },
     { label: "Why Nokor", href: "#why-nokor" },
     { label: "Ecosystem", href: "#ecosystem" },
+    { label: "Team", href: "#team" },
     { label: "Community", href: "#community" },
   ] satisfies NavItem[],
   faqs: [

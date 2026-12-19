@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { ProjectsBentoGrid } from "@/components/ProjectsBentoGrid";
 import { WhyNokorLabs } from "@/components/WhyNokorLabs";
 import { EcosystemStrip } from "@/components/EcosystemStrip";
+import { TeamSection } from "@/components/TeamSection";
 import { FaqSection } from "@/components/FaqSection";
 import { CommunityCta } from "@/components/CommunityCta";
 import { Footer } from "@/components/Footer";
@@ -26,6 +27,7 @@ export default function HomePage() {
         <ProjectsBentoGrid />
         <WhyNokorLabs />
         <EcosystemStrip />
+        <TeamSection />
         <FaqSection />
         <CommunityCta />
       </main>

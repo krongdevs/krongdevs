@@ -1,11 +1,24 @@
 export type ProjectStatus = "Active" | "Beta" | "In Development";
 
+export type ProjectIconKey =
+  | "fingerprint"
+  | "workflow"
+  | "lock"
+  | "shield"
+  | "terminal"
+  | "cpu"
+  | "globe"
+  | "database";
+
 export interface NokorProject {
   id: string;
   slug: string;
   name: string;
   khmerName?: string;
   category: string;
+  /** Short label used in the category filter pills */
+  filterTag: string;
+  icon: ProjectIconKey;
   tagline: string;
   description: string;
   featured?: boolean;
@@ -16,12 +29,18 @@ export interface NokorProject {
   githubUrl: string;
 }
 
+/**
+ * Add new Nokor Labs open-source projects here.
+ * Cards, category filter pills, and grid columns adapt automatically.
+ */
 export const projects: NokorProject[] = [
   {
     id: "angkorgate",
     slug: "angkorgate",
     name: "AngkorGate",
     category: "Identity & Access Management (IAM)",
+    filterTag: "Identity",
+    icon: "fingerprint",
     tagline: "One Gateway. Every Identity.",
     description:
       "Open-source IAM platform built for modern authentication, single sign-on, and fine-grained access control.",
@@ -42,6 +61,8 @@ export const projects: NokorProject[] = [
     slug: "cheybuild",
     name: "CheyBuild",
     category: "CI/CD Automation",
+    filterTag: "CI/CD",
+    icon: "workflow",
     tagline: "Build with Victory.",
     description:
       "No-code drag-and-drop visual CI/CD pipeline builder that generates production-ready Jenkinsfile configurations.",
@@ -62,6 +83,8 @@ export const projects: NokorProject[] = [
     name: "Bonteay",
     khmerName: "បន្ទាយ",
     category: "Zero-Knowledge Security",
+    filterTag: "Security",
+    icon: "lock",
     tagline: "Your Digital Fortress.",
     description:
       "Open-source password and secrets manager inspired by Keeper, built for secure team and personal vaults.",

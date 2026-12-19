@@ -1,4 +1,5 @@
 import Image from "next/image";
+import krongLogo from "../../public/krongdevs-logo.png";
 import { cn } from "@/lib/utils";
 
 interface KrongLogoMarkProps {
@@ -8,7 +9,7 @@ interface KrongLogoMarkProps {
 }
 
 /**
- * Official KrongDevs brand mark (geometric N + Khmer Prasat spire).
+ * Official KrongDevs brand mark (geometric K + Khmer Prasat spire).
  */
 export function KrongLogoMark({
   className,
@@ -23,7 +24,7 @@ export function KrongLogoMark({
       )}
     >
       <Image
-        src="/krongdevs-logo.png"
+        src={krongLogo}
         alt="KrongDevs logo"
         width={size}
         height={size}

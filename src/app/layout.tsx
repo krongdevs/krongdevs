@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Noto_Sans_Khmer } from "next/font/google";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,39 +23,77 @@ const notoSansKhmer = Noto_Sans_Khmer({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Nokor Labs — Simplicity in Infrastructure",
-    template: "%s · Nokor Labs",
+    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s · ${siteConfig.name}`,
   },
   description:
-    "Self-hosted, open-source identity, CI/CD, and zero-knowledge security tools crafted for modern engineering teams. Built in Phnom Penh, Cambodia.",
+    "Self-hosted, open-source identity (AngkorGate), CI/CD (CheyBuild), and zero-knowledge security (Bonteay) tools crafted for modern engineering teams. Built in Phnom Penh, Cambodia.",
+  applicationName: siteConfig.name,
+  category: "Developer Tools",
   keywords: [
     "Nokor Labs",
-    "open source",
-    "self-hosted",
+    "nokorlabs",
+    "open source infrastructure",
+    "self-hosted DevOps",
     "AngkorGate",
     "CheyBuild",
     "Bonteay",
-    "IAM",
-    "WebAuthn",
-    "CI/CD",
-    "DevOps",
-    "Cambodia",
+    "បន្ទាយ",
+    "open source IAM",
+    "WebAuthn FIDO2",
+    "visual CI/CD Jenkinsfile",
+    "zero-knowledge password manager",
+    "Cambodia open source",
   ],
-  authors: [{ name: "Nokor Labs", url: "https://github.com/nokorlabs" }],
+  authors: [{ name: siteConfig.name, url: siteConfig.githubOrgUrl }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Nokor Labs — Simplicity in Infrastructure",
+    url: "/",
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description:
-      "Open-source DevOps, security, and cloud infrastructure. Self-hosted IAM, visual CI/CD, and zero-knowledge vaults.",
-    siteName: "Nokor Labs",
+      "Open-source DevOps, identity, CI/CD, and zero-knowledge security infrastructure. Built in Phnom Penh, Cambodia.",
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Nokor Labs — Simplicity in Infrastructure",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nokor Labs — Simplicity in Infrastructure",
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description:
       "Self-hosted, open-source identity, CI/CD, and security tools crafted for modern engineering teams.",
+    images: ["/og-image.png"],
   },
 };
 

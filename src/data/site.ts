@@ -18,8 +18,14 @@ export interface EcosystemItem {
   iconName: "container" | "package" | "blocks" | "layers";
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export const siteConfig = {
   name: "Nokor Labs",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nokorlabs.org",
   wordmark: {
     prefix: "nokor",
     suffix: "labs",
@@ -30,6 +36,7 @@ export const siteConfig = {
   location: "Phnom Penh, Cambodia",
   copyrightYear: 2026,
   license: "MIT License",
+  licenseUrl: "https://opensource.org/licenses/MIT",
   githubOrgUrl: "https://github.com/nokorlabs",
   communityUrl: "https://github.com/orgs/nokorlabs/discussions",
   starCount: "1.4k",
@@ -39,6 +46,28 @@ export const siteConfig = {
     { label: "Ecosystem", href: "#ecosystem" },
     { label: "Community", href: "#community" },
   ] satisfies NavItem[],
+  faqs: [
+    {
+      question: "What is Nokor Labs?",
+      answer:
+        "Nokor Labs (github.com/nokorlabs) is an open-source software engineering lab based in Phnom Penh, Cambodia. It builds self-hosted DevOps, identity, CI/CD, and security infrastructure combining modern engineering with Khmer heritage naming.",
+    },
+    {
+      question: "What open-source projects does Nokor Labs build?",
+      answer:
+        "Nokor Labs develops AngkorGate (open-source IAM with OAuth 2.0, OIDC, Passkeys/WebAuthn, and RBAC), CheyBuild (a no-code visual CI/CD builder generating production Jenkinsfiles), and Bonteay / បន្ទាយ (a zero-knowledge password and secrets manager).",
+    },
+    {
+      question: "Can Nokor Labs tools be self-hosted in production?",
+      answer:
+        "Yes. Every Nokor Labs project is engineered for sovereign self-hosting via Docker, Docker Compose, Kubernetes (k3s/Helm), or bare metal with zero vendor lock-in.",
+    },
+    {
+      question: "How are Nokor Labs projects licensed?",
+      answer:
+        "Nokor Labs open-source projects are released under the permissive MIT License, making them free to inspect, self-host, modify, and use in both personal and commercial environments.",
+    },
+  ] satisfies FaqItem[],
 };
 
 export const featurePillars: FeaturePillar[] = [

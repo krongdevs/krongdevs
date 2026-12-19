@@ -3,12 +3,16 @@ import { HeroSection } from "@/components/HeroSection";
 import { ProjectsBentoGrid } from "@/components/ProjectsBentoGrid";
 import { WhyNokorLabs } from "@/components/WhyNokorLabs";
 import { EcosystemStrip } from "@/components/EcosystemStrip";
+import { FaqSection } from "@/components/FaqSection";
 import { CommunityCta } from "@/components/CommunityCta";
 import { Footer } from "@/components/Footer";
+import { StructuredData } from "@/components/StructuredData";
 
 export default function HomePage() {
   return (
     <div className="relative flex min-h-screen flex-col bg-[#070B14] text-slate-50">
+      <StructuredData />
+
       {/* Subtle architectural grid backdrop */}
       <div
         aria-hidden="true"
@@ -22,6 +26,7 @@ export default function HomePage() {
         <ProjectsBentoGrid />
         <WhyNokorLabs />
         <EcosystemStrip />
+        <FaqSection />
         <CommunityCta />
       </main>
 

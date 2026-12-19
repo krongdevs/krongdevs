@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Noto_Sans_Khmer } from "next/font/google";
-import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -76,7 +75,6 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#070B14] text-slate-50 flex flex-col selection:bg-amber-500/25 selection:text-amber-200">
         {children}
-        <Toaster />
       </body>
     </html>
   );

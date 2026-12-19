@@ -25,7 +25,7 @@ export function Footer() {
             {projects.map((project) => (
               <a
                 key={project.id}
-                href={project.githubUrl}
+                href={project.websiteUrl ?? project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-amber-300"

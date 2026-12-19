@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, Star, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { NokorBrand } from "@/components/NokorLogo";
 import { Button } from "@/components/ui/button";
@@ -56,21 +56,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right: GitHub Star Badge + Get Started CTA */}
+        {/* Right: GitHub Link + Get Started CTA */}
         <div className="hidden md:flex items-center gap-2.5">
           <a
             href={siteConfig.githubOrgUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View Nokor Labs on GitHub (${siteConfig.starCount} stars)`}
+            aria-label="View Nokor Labs on GitHub"
             className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 transition-all hover:border-amber-400/35 hover:bg-white/[0.07]"
           >
             <GitHubIcon className="h-4 w-4 text-slate-300" />
-            <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1 font-mono text-amber-300">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              {siteConfig.starCount}
-            </span>
+            <span>GitHub</span>
           </a>
 
           <a href="#projects">
@@ -124,10 +120,6 @@ export function Navbar() {
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
-                  <span className="inline-flex items-center gap-1 font-mono text-amber-300">
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                    {siteConfig.starCount}
-                  </span>
                 </a>
                 <a
                   href="#projects"

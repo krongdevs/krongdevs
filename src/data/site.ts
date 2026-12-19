@@ -39,7 +39,6 @@ export const siteConfig = {
   licenseUrl: "https://opensource.org/licenses/MIT",
   githubOrgUrl: "https://github.com/nokorlabs",
   communityUrl: "https://github.com/orgs/nokorlabs/discussions",
-  starCount: "1.4k",
   navItems: [
     { label: "Projects", href: "#projects" },
     { label: "Why Nokor", href: "#why-nokor" },

@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsBentoGrid } from "@/components/ProjectsBentoGrid";
-import { WhyNokorLabs } from "@/components/WhyNokorLabs";
+import { WhyKrongDevs } from "@/components/WhyKrongDevs";
 import { EcosystemStrip } from "@/components/EcosystemStrip";
 import { TeamSection } from "@/components/TeamSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -17,7 +17,7 @@ export default function HomePage() {
       {/* Subtle architectural grid backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-nokor-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_65%,transparent_100%)]"
+        className="pointer-events-none fixed inset-0 bg-krong-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_65%,transparent_100%)]"
       />
 
       <Navbar />
@@ -25,7 +25,7 @@ export default function HomePage() {
       <main className="relative z-10 flex-1">
         <HeroSection />
         <ProjectsBentoGrid />
-        <WhyNokorLabs />
+        <WhyKrongDevs />
         <EcosystemStrip />
         <TeamSection />
         <FaqSection />

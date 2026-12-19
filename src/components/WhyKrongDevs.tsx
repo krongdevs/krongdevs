@@ -16,9 +16,9 @@ function PillarIcon({ iconName }: { iconName: FeaturePillar["iconName"] }) {
   }
 }
 
-export function WhyNokorLabs() {
+export function WhyKrongDevs() {
   return (
-    <section id="why-nokor" className="relative py-16 sm:py-20 scroll-mt-20">
+    <section id="why-krongdevs" className="relative py-16 sm:py-20 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -31,7 +31,7 @@ export function WhyNokorLabs() {
             Engineering Principles
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-            Why Nokor Labs
+            Why KrongDevs
           </h2>
         </motion.div>
 

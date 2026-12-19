@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
-import { NokorBrand } from "@/components/NokorLogo";
+import { KrongBrand } from "@/components/KrongLogo";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -35,9 +35,9 @@ export function Navbar() {
         <Link
           href="#"
           className="group flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 rounded-lg"
-          aria-label="Nokor Labs home"
+          aria-label="KrongDevs home"
         >
-          <NokorBrand priority />
+          <KrongBrand priority />
         </Link>
 
         {/* Center: Navigation Links */}
@@ -62,7 +62,7 @@ export function Navbar() {
             href={siteConfig.githubOrgUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="View Nokor Labs on GitHub"
+            aria-label="View KrongDevs on GitHub"
             className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-slate-200 transition-all hover:border-amber-400/35 hover:bg-white/[0.07]"
           >
             <GitHubIcon className="h-4 w-4 text-slate-300" />

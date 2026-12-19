@@ -33,7 +33,7 @@ export function EcosystemStrip() {
               Ecosystem & Distribution
             </p>
             <span className="text-xs text-slate-400">
-              Standardized packaging across every Nokor Labs project
+              Standardized packaging across every KrongDevs project
             </span>
           </div>
 

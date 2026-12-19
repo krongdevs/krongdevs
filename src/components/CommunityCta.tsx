@@ -34,7 +34,7 @@ export function CommunityCta() {
 
             <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
               Star our repositories, report issues, inspect RFCs, or ship your first
-              pull request. Every line of Nokor Labs infrastructure is built transparently
+              pull request. Every line of KrongDevs infrastructure is built transparently
               with the global developer community.
             </p>
 

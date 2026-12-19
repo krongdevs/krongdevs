@@ -10,7 +10,7 @@ export type ProjectIconKey =
   | "globe"
   | "database";
 
-export interface NokorProject {
+export interface KrongProject {
   id: string;
   slug: string;
   name: string;
@@ -30,10 +30,10 @@ export interface NokorProject {
 }
 
 /**
- * Add new Nokor Labs open-source projects here.
+ * Add new KrongDevs open-source projects here.
  * Cards, category filter pills, and grid columns adapt automatically.
  */
-export const projects: NokorProject[] = [
+export const projects: KrongProject[] = [
   {
     id: "angkorgate",
     slug: "angkorgate",
@@ -53,8 +53,8 @@ export const projects: NokorProject[] = [
       "Fine-grained RBAC & session control",
       "Self-service /account security portal",
     ],
-    websiteUrl: "https://angkorgate.nokorlabs.org",
-    githubUrl: "https://github.com/nokorlabs/angkorgate",
+    websiteUrl: "https://angkorgate.krongdevs.org",
+    githubUrl: "https://github.com/krongdevs/angkorgate",
   },
   {
     id: "cheybuild",
@@ -74,8 +74,8 @@ export const projects: NokorProject[] = [
       "Production-ready Jenkinsfile generation",
       "Reusable Docker build & deploy stages",
     ],
-    websiteUrl: "https://cheybuild.nokorlabs.org",
-    githubUrl: "https://github.com/nokorlabs/cheybuild",
+    websiteUrl: "https://cheybuild.krongdevs.org",
+    githubUrl: "https://github.com/krongdevs/cheybuild",
   },
   {
     id: "bonteay",
@@ -96,7 +96,7 @@ export const projects: NokorProject[] = [
       "Team & personal credential sharing",
       "Self-hosted sovereign secrets storage",
     ],
-    websiteUrl: "https://bonteay.nokorlabs.org",
-    githubUrl: "https://github.com/nokorlabs/bonteay",
+    websiteUrl: "https://bonteay.krongdevs.org",
+    githubUrl: "https://github.com/krongdevs/bonteay",
   },
 ];

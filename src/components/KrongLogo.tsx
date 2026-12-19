@@ -1,20 +1,20 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-interface NokorLogoMarkProps {
+interface KrongLogoMarkProps {
   className?: string;
   size?: number;
   priority?: boolean;
 }
 
 /**
- * Official Nokor Labs brand mark (geometric N + Khmer Prasat spire).
+ * Official KrongDevs brand mark (geometric N + Khmer Prasat spire).
  */
-export function NokorLogoMark({
+export function KrongLogoMark({
   className,
   size = 34,
   priority = false,
-}: NokorLogoMarkProps) {
+}: KrongLogoMarkProps) {
   return (
     <span
       className={cn(
@@ -23,8 +23,8 @@ export function NokorLogoMark({
       )}
     >
       <Image
-        src="/nokorlabs-logo.png"
-        alt="Nokor Labs logo"
+        src="/krongdevs-logo.png"
+        alt="KrongDevs logo"
         width={size}
         height={size}
         priority={priority}
@@ -34,20 +34,20 @@ export function NokorLogoMark({
   );
 }
 
-interface NokorWordmarkProps {
+interface KrongWordmarkProps {
   className?: string;
   size?: "sm" | "md";
   priority?: boolean;
 }
 
-export function NokorBrand({
+export function KrongBrand({
   className,
   size = "md",
   priority = false,
-}: NokorWordmarkProps) {
+}: KrongWordmarkProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <NokorLogoMark
+      <KrongLogoMark
         size={size === "sm" ? 28 : 34}
         priority={priority}
         className={cn(
@@ -61,8 +61,8 @@ export function NokorBrand({
           size === "sm" ? "text-base" : "text-lg"
         )}
       >
-        <span className="text-slate-50">nokor</span>
-        <span className="text-amber-400">labs</span>
+        <span className="text-slate-50">krong</span>
+        <span className="text-amber-400">devs</span>
       </span>
     </span>
   );

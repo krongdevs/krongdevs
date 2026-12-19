@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
-import { NokorBrand } from "@/components/NokorLogo";
+import { KrongBrand } from "@/components/KrongLogo";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
@@ -12,7 +12,7 @@ export function Footer() {
           {/* Left: Brand & Short Bio */}
           <div className="max-w-sm space-y-3">
             <a href="#" className="group inline-flex items-center">
-              <NokorBrand size="sm" />
+              <KrongBrand size="sm" />
             </a>
             <p className="text-sm leading-relaxed text-slate-400">
               Open-source DevOps, security, and cloud infrastructure. Built in{" "}
@@ -51,7 +51,7 @@ export function Footer() {
             © {siteConfig.copyrightYear} {siteConfig.name}. Released under the{" "}
             <span className="font-mono text-slate-300">{siteConfig.license}</span>.
           </p>
-          <p className="font-mono text-slate-500">github.com/nokorlabs</p>
+          <p className="font-mono text-slate-500">github.com/krongdevs</p>
         </div>
       </div>
     </footer>

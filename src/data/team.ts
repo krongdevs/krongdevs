@@ -11,7 +11,7 @@ export interface TeamMember {
 }
 
 /**
- * Add Nokor Labs maintainers and core contributors here.
+ * Add KrongDevs maintainers and core contributors here.
  * The Team section grid adapts automatically as new members are added.
  */
 export const teamMembers: TeamMember[] = [

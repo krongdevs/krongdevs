@@ -43,7 +43,7 @@ export function TeamSection() {
               Maintainers & Builders
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-              People Behind Nokor Labs
+              People Behind KrongDevs
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400">
@@ -158,7 +158,7 @@ export function TeamSection() {
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">
                     Building with us? Fork a repository, open a pull request, or join
-                    discussions to help shape Nokor Labs infrastructure.
+                    discussions to help shape KrongDevs infrastructure.
                   </p>
                 </div>
 
@@ -170,7 +170,7 @@ export function TeamSection() {
                     className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 text-xs font-medium text-slate-200 transition-all hover:border-white/25 hover:bg-white/[0.08]"
                   >
                     <GitHubIcon className="h-3.5 w-3.5" />
-                    <span>Explore Nokor Labs on GitHub</span>
+                    <span>Explore KrongDevs on GitHub</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
                   </a>
                 </div>

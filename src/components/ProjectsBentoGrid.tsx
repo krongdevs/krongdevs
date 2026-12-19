@@ -21,7 +21,7 @@ import { SpotlightCard } from "@/components/SpotlightCard";
 import { Badge } from "@/components/ui/badge";
 import {
   projects,
-  type NokorProject,
+  type KrongProject,
   type ProjectIconKey,
 } from "@/data/projects";
 import { cn } from "@/lib/utils";
@@ -45,7 +45,7 @@ function ProjectIcon({ icon }: { icon: ProjectIconKey }) {
   return <Icon className="h-5 w-5 text-amber-400" />;
 }
 
-function StatusBadge({ status }: { status: NokorProject["status"] }) {
+function StatusBadge({ status }: { status: KrongProject["status"] }) {
   const isDev = status === "In Development";
   const isBeta = status === "Beta";
 
@@ -179,7 +179,7 @@ export function ProjectsBentoGrid() {
               Open-Source Showcase
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-              Projects by Nokor Labs
+              Projects by KrongDevs
             </h2>
             <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-slate-400">
               Explore our open-source infrastructure tools—each project ships with its

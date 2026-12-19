@@ -24,11 +24,11 @@ export interface FaqItem {
 }
 
 export const siteConfig = {
-  name: "Nokor Labs",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nokorlabs.org",
+  name: "KrongDevs",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://krongdevs.org",
   wordmark: {
-    prefix: "nokor",
-    suffix: "labs",
+    prefix: "krong",
+    suffix: "devs",
   },
   tagline: "Simplicity in Infrastructure.",
   description:
@@ -37,35 +37,35 @@ export const siteConfig = {
   copyrightYear: 2026,
   license: "MIT License",
   licenseUrl: "https://opensource.org/licenses/MIT",
-  githubOrgUrl: "https://github.com/nokorlabs",
-  communityUrl: "https://github.com/orgs/nokorlabs/discussions",
+  githubOrgUrl: "https://github.com/krongdevs",
+  communityUrl: "https://github.com/orgs/krongdevs/discussions",
   navItems: [
     { label: "Projects", href: "#projects" },
-    { label: "Why Nokor", href: "#why-nokor" },
+    { label: "Why KrongDevs", href: "#why-krongdevs" },
     { label: "Ecosystem", href: "#ecosystem" },
     { label: "Team", href: "#team" },
     { label: "Community", href: "#community" },
   ] satisfies NavItem[],
   faqs: [
     {
-      question: "What is Nokor Labs?",
+      question: "What is KrongDevs?",
       answer:
-        "Nokor Labs (github.com/nokorlabs) is an open-source software engineering lab based in Phnom Penh, Cambodia. It builds self-hosted DevOps, identity, CI/CD, and security infrastructure combining modern engineering with Khmer heritage naming.",
+        "KrongDevs (github.com/krongdevs) is an open-source software engineering lab based in Phnom Penh, Cambodia. It builds self-hosted DevOps, identity, CI/CD, and security infrastructure combining modern engineering with Khmer heritage naming.",
     },
     {
-      question: "What open-source projects does Nokor Labs build?",
+      question: "What open-source projects does KrongDevs build?",
       answer:
-        "Nokor Labs develops AngkorGate (open-source IAM with OAuth 2.0, OIDC, Passkeys/WebAuthn, and RBAC), CheyBuild (a no-code visual CI/CD builder generating production Jenkinsfiles), and Bonteay / បន្ទាយ (a zero-knowledge password and secrets manager).",
+        "KrongDevs develops AngkorGate (open-source IAM with OAuth 2.0, OIDC, Passkeys/WebAuthn, and RBAC), CheyBuild (a no-code visual CI/CD builder generating production Jenkinsfiles), and Bonteay / បន្ទាយ (a zero-knowledge password and secrets manager).",
     },
     {
-      question: "Can Nokor Labs tools be self-hosted in production?",
+      question: "Can KrongDevs tools be self-hosted in production?",
       answer:
-        "Yes. Every Nokor Labs project is engineered for sovereign self-hosting via Docker, Docker Compose, Kubernetes (k3s/Helm), or bare metal with zero vendor lock-in.",
+        "Yes. Every KrongDevs project is engineered for sovereign self-hosting via Docker, Docker Compose, Kubernetes (k3s/Helm), or bare metal with zero vendor lock-in.",
     },
     {
-      question: "How are Nokor Labs projects licensed?",
+      question: "How are KrongDevs projects licensed?",
       answer:
-        "Nokor Labs open-source projects are released under the permissive MIT License, making them free to inspect, self-host, modify, and use in both personal and commercial environments.",
+        "KrongDevs open-source projects are released under the permissive MIT License, making them free to inspect, self-host, modify, and use in both personal and commercial environments.",
     },
   ] satisfies FaqItem[],
 };
@@ -83,7 +83,7 @@ export const featurePillars: FeaturePillar[] = [
     id: "open-default",
     title: "Open by Default",
     description:
-      "Transparent codebases, clean architectures, and community-driven roadmaps under github.com/nokorlabs.",
+      "Transparent codebases, clean architectures, and community-driven roadmaps under github.com/krongdevs.",
     iconName: "git-branch",
     meta: "mit licensed · open source",
   },
@@ -100,13 +100,13 @@ export const featurePillars: FeaturePillar[] = [
 export const ecosystemItems: EcosystemItem[] = [
   {
     id: "ghcr",
-    label: "ghcr.io/nokorlabs/*",
+    label: "ghcr.io/krongdevs/*",
     badge: "Container Registry",
     iconName: "container",
   },
   {
     id: "npm",
-    label: "@nokorlabs/*",
+    label: "@krongdevs/*",
     badge: "Open Packages",
     iconName: "package",
   },

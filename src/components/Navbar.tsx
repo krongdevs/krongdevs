@@ -37,7 +37,7 @@ export function Navbar() {
           className="group flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 rounded-lg"
           aria-label="Nokor Labs home"
         >
-          <NokorBrand />
+          <NokorBrand priority />
         </Link>
 
         {/* Center: Navigation Links */}

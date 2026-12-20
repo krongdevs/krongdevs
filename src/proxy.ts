@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const DEFAULT_ADMIN_PATH = "/kd-console-9m4p";
+const DEFAULT_ADMIN_PATH = "/manage";
 
 function getAdminPath(): string {
   const raw = process.env.ADMIN_PATH?.trim();

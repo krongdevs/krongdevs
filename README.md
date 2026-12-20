@@ -18,16 +18,16 @@ Official open-source organization website for **KrongDevs** (`github.com/krongde
 ## Local Development
 
 ```bash
-pnpm install
-pnpm dev
+bun install
+bun dev
 ```
 
 ## Verification
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm build
+bun run typecheck
+bun run lint
+bun run build
 ```
 
 ## License

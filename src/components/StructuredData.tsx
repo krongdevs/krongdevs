@@ -1,8 +1,16 @@
-import { projects } from "@/data/projects";
-import { siteConfig } from "@/data/site";
-import { teamMembers } from "@/data/team";
+import type { KrongProject } from "@/data/projects";
+import { siteConfig, type FaqItem } from "@/data/site";
+import type { TeamMember } from "@/data/team";
 
-export function StructuredData() {
+export function StructuredData({
+  projects,
+  teamMembers,
+  faqs,
+}: {
+  projects: KrongProject[];
+  teamMembers: TeamMember[];
+  faqs: FaqItem[];
+}) {
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
 
   const jsonLd = {
@@ -96,7 +104,7 @@ export function StructuredData() {
       {
         "@type": "FAQPage",
         "@id": `${baseUrl}/#faq`,
-        mainEntity: siteConfig.faqs.map((faq) => ({
+        mainEntity: faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: {

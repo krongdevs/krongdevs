@@ -19,7 +19,7 @@ export function KrongLogoMark({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 overflow-hidden rounded-lg ring-1 ring-white/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.35)]",
+        "relative inline-flex shrink-0 overflow-hidden rounded-lg ring-1 ring-slate-900/10 dark:ring-white/15 shadow-[0_0_16px_-4px_rgba(245,158,11,0.35)]",
         className
       )}
     >
@@ -62,8 +62,8 @@ export function KrongBrand({
           size === "sm" ? "text-base" : "text-lg"
         )}
       >
-        <span className="text-slate-50">krong</span>
-        <span className="text-amber-400">devs</span>
+        <span className="text-slate-900 dark:text-slate-50">krong</span>
+        <span className="text-amber-600 dark:text-amber-400">devs</span>
       </span>
     </span>
   );

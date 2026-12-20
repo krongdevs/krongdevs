@@ -3,19 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070B14] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 outline-none focus:outline-none focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
   {
     variants: {
       variant: {
         default:
           "bg-amber-500 text-slate-950 font-semibold shadow-[0_0_24px_-4px_rgba(245,158,11,0.45)] hover:bg-amber-400 active:scale-[0.98]",
         secondary:
-          "border border-white/10 bg-white/[0.04] text-slate-100 hover:border-white/20 hover:bg-white/[0.08] backdrop-blur-sm",
+          "border border-slate-200 bg-white/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100 dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.08]",
         outline:
-          "border border-white/12 bg-transparent text-slate-200 hover:border-amber-400/40 hover:bg-amber-500/10 hover:text-amber-300",
+          "border border-slate-300 bg-transparent text-slate-700 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-700 dark:border-white/12 dark:text-slate-200 dark:hover:border-amber-400/40 dark:hover:bg-amber-500/10 dark:hover:text-amber-300",
         ghost:
-          "text-slate-300 hover:bg-white/[0.06] hover:text-slate-50",
-        link: "text-amber-400 underline-offset-4 hover:underline",
+          "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-slate-50",
+        link: "text-amber-600 underline-offset-4 hover:underline dark:text-amber-400",
       },
       size: {
         default: "h-10 px-4 py-2",

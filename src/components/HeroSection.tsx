@@ -29,9 +29,9 @@ export function HeroSection() {
         >
           <Badge
             variant="default"
-            className="gap-2 border-amber-400/25 bg-amber-500/[0.08] px-3.5 py-1 text-xs font-medium text-amber-300 backdrop-blur-md"
+            className="gap-2 border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-medium text-amber-800 backdrop-blur-md dark:border-amber-400/25 dark:bg-amber-500/[0.08] dark:text-amber-300"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
             <span>Open-Source Infrastructure · MIT Licensed</span>
           </Badge>
         </motion.div>
@@ -40,10 +40,10 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-          className="mt-7 text-4xl font-bold tracking-tight text-slate-50 sm:text-6xl lg:text-[4.25rem] lg:leading-[1.08]"
+          className="mt-7 text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-6xl lg:text-[4.25rem] lg:leading-[1.08]"
         >
           Simplicity in{" "}
-          <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-200 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 bg-clip-text text-transparent dark:from-amber-300 dark:via-amber-400 dark:to-yellow-200">
             Infrastructure.
           </span>
         </motion.h1>
@@ -52,7 +52,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg"
         >
           {siteConfig.description}
         </motion.p>

@@ -38,7 +38,7 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B1120]/80 backdrop-blur-md transition-colors duration-300 hover:border-amber-400/30",
+        "group relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm backdrop-blur-md transition-colors duration-300 hover:border-amber-500/40 dark:border-white/10 dark:bg-[#0B1120]/80 dark:shadow-none dark:hover:border-amber-400/30",
         className
       )}
       {...props}

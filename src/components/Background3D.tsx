@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as THREE from "three";
+import { useColorMode } from "@/components/ColorModeContext";
 
 /**
  * Creates a soft radial glow sprite texture on an offscreen 2D canvas
@@ -31,8 +32,62 @@ function createGlowSpriteTexture(): THREE.CanvasTexture | null {
 }
 
 export function Background3D() {
+  const { colorMode, mounted } = useColorMode();
+  const isDark = !mounted || colorMode === "dark";
   const containerRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const themeRefs = React.useRef<{
+    fog: THREE.FogExp2;
+    outerMat: THREE.LineBasicMaterial;
+    innerMat: THREE.LineBasicMaterial;
+    ringMat: THREE.MeshBasicMaterial;
+    satMat: THREE.MeshBasicMaterial;
+    waveWireMat: THREE.MeshBasicMaterial;
+    wavePointsMat: THREE.PointsMaterial;
+    starMat: THREE.PointsMaterial;
+  } | null>(null);
+
+  React.useEffect(() => {
+    const refs = themeRefs.current;
+    if (!refs) return;
+    if (isDark) {
+      refs.fog.color.setHex(0x070b14);
+      refs.outerMat.color.setHex(0xf59e0b);
+      refs.outerMat.opacity = 0.15;
+      refs.innerMat.color.setHex(0xfbbf24);
+      refs.innerMat.opacity = 0.34;
+      refs.ringMat.color.setHex(0x38bdf8);
+      refs.ringMat.opacity = 0.18;
+      refs.satMat.color.setHex(0xfbbf24);
+      refs.satMat.opacity = 0.85;
+      refs.waveWireMat.color.setHex(0x1e293b);
+      refs.waveWireMat.opacity = 0.32;
+      refs.wavePointsMat.color.setHex(0xf59e0b);
+      refs.wavePointsMat.opacity = 0.48;
+      refs.wavePointsMat.blending = THREE.AdditiveBlending;
+      refs.starMat.opacity = 0.75;
+      refs.starMat.blending = THREE.AdditiveBlending;
+    } else {
+      refs.fog.color.setHex(0xf8fafc);
+      refs.outerMat.color.setHex(0xd97706);
+      refs.outerMat.opacity = 0.22;
+      refs.innerMat.color.setHex(0xb45309);
+      refs.innerMat.opacity = 0.28;
+      refs.ringMat.color.setHex(0x0284c7);
+      refs.ringMat.opacity = 0.22;
+      refs.satMat.color.setHex(0xd97706);
+      refs.satMat.opacity = 0.7;
+      refs.waveWireMat.color.setHex(0xcbd5e1);
+      refs.waveWireMat.opacity = 0.48;
+      refs.wavePointsMat.color.setHex(0xd97706);
+      refs.wavePointsMat.opacity = 0.42;
+      refs.wavePointsMat.blending = THREE.NormalBlending;
+      refs.starMat.opacity = 0.38;
+      refs.starMat.blending = THREE.NormalBlending;
+    }
+    refs.wavePointsMat.needsUpdate = true;
+    refs.starMat.needsUpdate = true;
+  }, [isDark]);
 
   React.useEffect(() => {
     const container = containerRef.current;
@@ -213,6 +268,35 @@ export function Background3D() {
     scene.add(starField);
     disposables.push(starGeo, starMat);
 
+    themeRefs.current = {
+      fog: scene.fog as THREE.FogExp2,
+      outerMat,
+      innerMat,
+      ringMat,
+      satMat,
+      waveWireMat,
+      wavePointsMat,
+      starMat,
+    };
+    if (document.documentElement.dataset.colorMode === "light") {
+      themeRefs.current.fog.color.setHex(0xf8fafc);
+      outerMat.color.setHex(0xd97706);
+      outerMat.opacity = 0.22;
+      innerMat.color.setHex(0xb45309);
+      innerMat.opacity = 0.28;
+      ringMat.color.setHex(0x0284c7);
+      ringMat.opacity = 0.22;
+      satMat.color.setHex(0xd97706);
+      satMat.opacity = 0.7;
+      waveWireMat.color.setHex(0xcbd5e1);
+      waveWireMat.opacity = 0.48;
+      wavePointsMat.color.setHex(0xd97706);
+      wavePointsMat.opacity = 0.42;
+      wavePointsMat.blending = THREE.NormalBlending;
+      starMat.opacity = 0.38;
+      starMat.blending = THREE.NormalBlending;
+    }
+
     // -------------------------------------------------------------------------
     // 4. Pointer Parallax, Scroll Depth & Lifecycle Loop
     // -------------------------------------------------------------------------
@@ -348,7 +432,7 @@ export function Background3D() {
         className="h-full w-full block opacity-90"
       />
       {/* Subtle readability gradient scrim so foreground text stays razor-sharp */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_65%_at_50%_20%,transparent_20%,rgba(7,11,20,0.58)_85%,#070B14_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_65%_at_50%_20%,transparent_20%,rgba(248,250,252,0.58)_85%,#F8FAFC_100%)] dark:bg-[radial-gradient(ellipse_85%_65%_at_50%_20%,transparent_20%,rgba(7,11,20,0.58)_85%,#070B14_100%)]" />
     </div>
   );
 }

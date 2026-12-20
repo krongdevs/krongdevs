@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  khmerName   String?
+  category    String
+  filterTag   String
+  icon        String   @default("shield")
+  tagline     String
+  description String
+  featured    Boolean  @default(false)
+  status      String   @default("Active")
+  stack       String[] @default([])
+  features    String[] @default([])
+  websiteUrl  String?
+  githubUrl   String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@index([filterTag])
+}
+
+model TeamMember {
+  id         String   @id @default(cuid())
+  name       String
+  handle     String   @unique
+  role       String
+  bio        String
+  location   String?
+  avatarUrl  String?
+  githubUrl  String
+  focusAreas String[] @default([])
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model FeaturePillar {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  title       String
+  description String
+  iconName    String   @default("server")
+  meta        String
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model EcosystemItem {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  label     String
+  badge     String
+  iconName  String   @default("container")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model FaqItem {
+  id        String   @id @default(cuid())
+  question  String   @unique
+  answer    String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model ShowcaseLayout {
+  id                 String   @id @default("default")
+  layoutMode         String   @default("bento")
+  gridColumns        String   @default("auto")
+  cardStyle          String   @default("detailed")
+  showFeaturedBanner Boolean  @default(true)
+  showFilters        Boolean  @default(true)
+  showSearch         Boolean  @default(false)
+  showStack          Boolean  @default(true)
+  showFeatures       Boolean  @default(true)
+  maxFeatures        Int      @default(4)
+  updatedAt          DateTime @updatedAt
+}

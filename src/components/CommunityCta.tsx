@@ -15,7 +15,7 @@ export function CommunityCta() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#0E1629]/90 to-[#080D18]/95 px-6 py-12 text-center shadow-2xl sm:px-12 sm:py-16"
+          className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-100/90 px-6 py-12 text-center shadow-xl shadow-slate-900/5 sm:px-12 sm:py-16 dark:border-white/10 dark:from-[#0E1629]/90 dark:to-[#080D18]/95 dark:shadow-2xl"
         >
           {/* Ambient radial highlight */}
           <div
@@ -24,15 +24,15 @@ export function CommunityCta() {
           />
 
           <div className="relative mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-800 dark:border-amber-400/25 dark:text-amber-300">
               Open Source · Community Driven
             </span>
 
-            <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+            <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
               Built in the Open. Shaped by Engineers.
             </h2>
 
-            <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
               Star our repositories, report issues, inspect RFCs, or ship your first
               pull request. Every line of KrongDevs infrastructure is built transparently
               with the global developer community.
@@ -63,7 +63,7 @@ export function CommunityCta() {
                   size="lg"
                   className="w-full sm:w-auto font-medium"
                 >
-                  <MessageSquareCode className="h-4 w-4 text-amber-400" />
+                  <MessageSquareCode className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   Join Community
                 </Button>
               </a>

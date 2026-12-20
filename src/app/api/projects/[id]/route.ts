@@ -1,0 +1,59 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { handleApiError, revalidateSite } from "@/lib/api-helpers";
+import { getZodErrorMessage, projectPatchSchema } from "@/lib/validation";
+
+interface RouteContext {
+  params: Promise<{ id: string }>;
+}
+
+export async function GET(_request: Request, context: RouteContext) {
+  try {
+    const { id } = await context.params;
+    const project = await prisma.project.findUnique({ where: { id } });
+
+    if (!project) {
+      return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    }
+
+    return NextResponse.json(project);
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+export async function PATCH(request: Request, context: RouteContext) {
+  try {
+    const { id } = await context.params;
+    const body = await request.json();
+    const parsed = projectPatchSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: getZodErrorMessage(parsed.error) },
+        { status: 400 }
+      );
+    }
+
+    const updated = await prisma.project.update({
+      where: { id },
+      data: parsed.data,
+    });
+
+    revalidateSite();
+    return NextResponse.json(updated);
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+export async function DELETE(_request: Request, context: RouteContext) {
+  try {
+    const { id } = await context.params;
+    await prisma.project.delete({ where: { id } });
+    revalidateSite();
+    return NextResponse.json({ deleted: true, id });
+  } catch (error) {
+    return handleApiError(error);
+  }
+}

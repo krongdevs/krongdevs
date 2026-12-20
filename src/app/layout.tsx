@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Noto_Sans_Khmer } from "next/font/google";
+import { ColorModeProvider } from "@/components/ColorModeContext";
+import { COLOR_MODE_INIT_SCRIPT } from "@/lib/color-mode";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -98,8 +100,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070B14",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#070B14" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -110,10 +115,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} ${notoSansKhmer.variable} dark scroll-smooth antialiased`}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${jetbrainsMono.variable} ${notoSansKhmer.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#070B14] text-slate-50 flex flex-col selection:bg-amber-500/25 selection:text-amber-200">
-        {children}
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: COLOR_MODE_INIT_SCRIPT }}
+        />
+      </head>
+      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200">
+        <ColorModeProvider>{children}</ColorModeProvider>
       </body>
     </html>
   );

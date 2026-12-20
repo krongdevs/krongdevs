@@ -78,11 +78,6 @@ export function HomeThemeProvider({
     });
   }, []);
 
-  // Sync cookie/localStorage when initialTheme came from SSR (?theme= param or cookie)
-  React.useEffect(() => {
-    persistTheme(initialTheme);
-  }, [initialTheme]);
-
   // Keep document dataset in sync with active theme
   React.useEffect(() => {
     document.documentElement.dataset.homeTheme = theme;

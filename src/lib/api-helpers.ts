@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
+import { getAdminPath } from "@/lib/admin-path";
 
 export function revalidateSite() {
+  const adminPath = getAdminPath();
   revalidatePath("/");
   revalidatePath("/admin");
+  if (adminPath !== "/admin") {
+    revalidatePath(adminPath);
+  }
   revalidatePath("/sitemap.xml");
 }
 

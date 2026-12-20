@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, Settings2, X } from "lucide-react";
+import { ArrowRight, Menu, /* Settings2, */ X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { KrongBrand } from "@/components/KrongLogo";
 import { HomeThemeToggle } from "@/components/HomeThemeContext";
@@ -72,14 +72,16 @@ export function Navbar() {
           <ColorModeToggle />
           <HomeThemeToggle variant="classic" />
 
+          {/* Admin dashboard button disabled
           <Link
-            href="/admin"
+            href="/kd-console-9m4p"
             title="Manage Content"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/80 px-2.5 lg:px-3 text-xs font-medium text-slate-700 transition-all hover:border-amber-500/45 hover:bg-amber-50 hover:text-amber-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-amber-400/35 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
           >
             <Settings2 className="h-3.5 w-3.5" />
             <span className="hidden lg:inline">Manage</span>
           </Link>
+          */}
 
           <a
             href={siteConfig.githubOrgUrl}
@@ -152,14 +154,16 @@ export function Navbar() {
               </div>
 
               <div className="mt-2 flex items-center gap-2 pt-1">
+                {/* Admin dashboard button disabled
                 <Link
-                  href="/admin"
+                  href="/kd-console-9m4p"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex flex-1 h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
                 >
                   <Settings2 className="h-4 w-4" />
                   <span>Manage</span>
                 </Link>
+                */}
                 <a
                   href={siteConfig.githubOrgUrl}
                   target="_blank"

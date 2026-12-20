@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+// import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -22,7 +22,7 @@ import {
   Package,
   Play,
   Server,
-  Settings2,
+  // Settings2,
   Shield,
   ShieldCheck,
   Terminal,
@@ -454,14 +454,16 @@ export function FramedHomePage({ data }: { data: SiteDataBundle }) {
                 <MessageSquareCode className="h-4 w-4" />
               </a>
 
+              {/* Admin dashboard button disabled
               <Link
-                href="/admin"
+                href="/kd-console-9m4p"
                 aria-label="Manage Content"
                 title="Admin Dashboard"
                 className="relative z-50 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/90 bg-white text-slate-700 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.16)] transition-all hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-700 dark:border-white/[0.14] dark:bg-[#10182A] dark:text-slate-200 dark:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] dark:hover:border-amber-400/50 dark:hover:text-amber-300"
               >
                 <Settings2 className="h-4 w-4" />
               </Link>
+              */}
 
               {/* Pill CTA with Classic Amber circular arrow badge */}
               <a
@@ -573,14 +575,16 @@ export function FramedHomePage({ data }: { data: SiteDataBundle }) {
                       <HomeThemeToggle variant="overlay" />
                     </div>
                     <div className="flex items-center gap-2">
+                      {/* Admin dashboard button disabled
                       <Link
-                        href="/admin"
+                        href="/kd-console-9m4p"
                         onClick={() => setMobileMenuOpen(false)}
                         className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 text-xs font-medium text-slate-200 hover:border-amber-400/40"
                       >
                         <Settings2 className="h-3.5 w-3.5" />
                         Admin
                       </Link>
+                      */}
                       <a
                         href={siteConfig.githubOrgUrl}
                         target="_blank"

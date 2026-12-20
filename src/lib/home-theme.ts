@@ -1,8 +1,8 @@
 export type HomeTheme = "classic" | "framed";
 
-export const HOME_THEME_COOKIE = "krongdevs-home-theme";
-export const HOME_THEME_STORAGE_KEY = "krongdevs:home-theme";
-export const DEFAULT_HOME_THEME: HomeTheme = "classic";
+export const HOME_THEME_COOKIE = "krongdevs-home-theme-v2";
+export const HOME_THEME_STORAGE_KEY = "krongdevs:home-theme:v2";
+export const DEFAULT_HOME_THEME: HomeTheme = "framed";
 
 export function parseHomeTheme(value: string | undefined | null): HomeTheme {
   if (value === "framed" || value === "classic") {

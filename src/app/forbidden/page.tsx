@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { ShieldOff } from "lucide-react";
 import { SignOutButton, useAngkorGate } from "@angkorgate/nextjs";
-import { ADMIN_ACCESS_ROLES } from "@/lib/auth";
+import {
+  ADMIN_ACCESS_PERMISSIONS,
+  ADMIN_ACCESS_ROLES,
+} from "@/lib/auth";
 
 export default function ForbiddenPage() {
   const { user, isSignedIn } = useAngkorGate();
@@ -42,12 +45,20 @@ export default function ForbiddenPage() {
                 {user.roles.length > 0 ? user.roles.join(", ") : "none"}
               </span>
             </p>
+            {user.permissions.length > 0 && (
+              <p className="mt-1 text-slate-500 dark:text-slate-400">
+                Assigned permissions:{" "}
+                <span className="font-mono text-slate-800 dark:text-slate-200">
+                  {user.permissions.join(", ")}
+                </span>
+              </p>
+            )}
           </div>
         )}
 
         <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3 text-left dark:border-white/[0.08] dark:bg-white/[0.02]">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Required Roles (any)
+            Required Roles or Permissions (any)
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {ADMIN_ACCESS_ROLES.map((role) => (
@@ -56,6 +67,14 @@ export default function ForbiddenPage() {
                 className="rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-amber-700 dark:text-amber-300"
               >
                 {role}
+              </span>
+            ))}
+            {ADMIN_ACCESS_PERMISSIONS.map((perm) => (
+              <span
+                key={perm}
+                className="rounded-full border border-slate-300/80 bg-slate-200/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-300"
+              >
+                {perm}
               </span>
             ))}
           </div>

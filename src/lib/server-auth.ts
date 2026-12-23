@@ -1,4 +1,5 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { redirect } from "next/navigation";
 import {
   requireAuth,
   withAngkorGateAuth,
@@ -6,12 +7,13 @@ import {
 } from "@angkorgate/nextjs/server";
 import { getAdminPath } from "@/lib/admin-path";
 import {
-  ADMIN_ACCESS_ROLES,
-  ADMIN_DELETE_ROLES,
-  ADMIN_WRITE_ROLES,
   ANGKORGATE_COOKIE_PREFIX,
   DEFAULT_ANGKORGATE_CLIENT_ID,
   DEFAULT_ANGKORGATE_URL,
+  hasAdminAccess,
+  hasAdminDeleteAccess,
+  hasAdminWriteAccess,
+  type RbacChecker,
 } from "@/lib/auth";
 
 export function getAngkorGateServerConfig() {
@@ -29,25 +31,51 @@ export function getAngkorGateServerConfig() {
 }
 
 /**
- * Enforces an authenticated AngkorGate session with at least one KrongDevs CMS role
- * before rendering Server Component admin routes.
+ * Enforces an authenticated AngkorGate session with either a KrongDevs role
+ * or centralized permission before rendering Server Component admin routes.
  */
 export async function requireAdminAuth() {
   const { baseUrl, clientId, cookiePrefix } = getAngkorGateServerConfig();
-  return requireAuth({
+  const session = await requireAuth({
     baseUrl,
     clientId,
     cookiePrefix,
     loginPath: "/login",
     redirectTo: getAdminPath(),
-    anyRole: ADMIN_ACCESS_ROLES,
-    forbiddenRedirectTo: "/forbidden",
   });
+
+  if (!hasAdminAccess(session)) {
+    redirect("/forbidden");
+  }
+
+  return session;
+}
+
+function withAdminRbacAuth<TParams = Record<string, string | string[]>>(
+  checkAccess: (rbac: RbacChecker) => boolean,
+  handler: (
+    request: NextRequest,
+    context: AngkorGateRouteContext<TParams>
+  ) => Response | Promise<Response>
+) {
+  const { baseUrl, clientId, cookiePrefix } = getAngkorGateServerConfig();
+  return withAngkorGateAuth<TParams>(
+    async (request, context) => {
+      if (!checkAccess(context)) {
+        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+      }
+      return handler(request, context);
+    },
+    {
+      baseUrl,
+      clientId,
+      cookiePrefix,
+    }
+  );
 }
 
 /**
- * Wraps mutating API routes (POST, PATCH) requiring authenticated AngkorGate JWT/session
- * with KRONGDEVS_SUPER_ADMIN, KRONGDEVS_ADMIN, or KRONGDEVS_EDITOR role.
+ * Wraps mutating API routes (POST, PATCH) requiring KrongDevs write role or permission.
  */
 export function withAdminWriteAuth<TParams = Record<string, string | string[]>>(
   handler: (
@@ -55,17 +83,11 @@ export function withAdminWriteAuth<TParams = Record<string, string | string[]>>(
     context: AngkorGateRouteContext<TParams>
   ) => Response | Promise<Response>
 ) {
-  const { baseUrl, clientId, cookiePrefix } = getAngkorGateServerConfig();
-  return withAngkorGateAuth<TParams>(handler, {
-    baseUrl,
-    clientId,
-    cookiePrefix,
-    anyRole: ADMIN_WRITE_ROLES,
-  });
+  return withAdminRbacAuth<TParams>(hasAdminWriteAccess, handler);
 }
 
 /**
- * Wraps destructive API routes (DELETE) requiring KRONGDEVS_SUPER_ADMIN or KRONGDEVS_ADMIN role.
+ * Wraps destructive API routes (DELETE) requiring KrongDevs delete role or permission.
  */
 export function withAdminDeleteAuth<TParams = Record<string, string | string[]>>(
   handler: (
@@ -73,11 +95,5 @@ export function withAdminDeleteAuth<TParams = Record<string, string | string[]>>
     context: AngkorGateRouteContext<TParams>
   ) => Response | Promise<Response>
 ) {
-  const { baseUrl, clientId, cookiePrefix } = getAngkorGateServerConfig();
-  return withAngkorGateAuth<TParams>(handler, {
-    baseUrl,
-    clientId,
-    cookiePrefix,
-    anyRole: ADMIN_DELETE_ROLES,
-  });
+  return withAdminRbacAuth<TParams>(hasAdminDeleteAccess, handler);
 }

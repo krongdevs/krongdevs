@@ -4,6 +4,7 @@ import { AngkorGateProvider } from "@angkorgate/nextjs";
 import { ColorModeProvider } from "@/components/ColorModeContext";
 import {
   ANGKORGATE_COOKIE_PREFIX,
+  ANGKORGATE_OIDC_SCOPE,
   DEFAULT_ANGKORGATE_CLIENT_ID,
   DEFAULT_ANGKORGATE_CONSOLE_URL,
   DEFAULT_ANGKORGATE_URL,
@@ -145,6 +146,10 @@ export default function RootLayout({
             consoleUrl={
               process.env.NEXT_PUBLIC_ANGKORGATE_CONSOLE_URL ||
               DEFAULT_ANGKORGATE_CONSOLE_URL
+            }
+            scope={
+              process.env.NEXT_PUBLIC_ANGKORGATE_SCOPE ||
+              ANGKORGATE_OIDC_SCOPE
             }
             cookiePrefix={ANGKORGATE_COOKIE_PREFIX}
           >

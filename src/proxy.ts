@@ -3,10 +3,10 @@ import type { NextRequest } from "next/server";
 import { angkorgateMiddleware } from "@angkorgate/nextjs/server";
 import { getAdminPath } from "@/lib/admin-path";
 import {
-  ADMIN_ACCESS_ROLES,
   ANGKORGATE_COOKIE_PREFIX,
   DEFAULT_ANGKORGATE_CLIENT_ID,
   DEFAULT_ANGKORGATE_URL,
+  hasAdminAccess,
 } from "@/lib/auth";
 
 const adminPath = getAdminPath();
@@ -43,7 +43,7 @@ const authMiddleware = angkorgateMiddleware({
     if (
       auth.isProtectedRoute &&
       auth.isAuthenticated &&
-      !auth.hasAnyRole(ADMIN_ACCESS_ROLES)
+      !hasAdminAccess(auth)
     ) {
       return NextResponse.redirect(new URL("/forbidden", request.url));
     }

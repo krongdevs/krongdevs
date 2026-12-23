@@ -36,7 +36,7 @@ import {
 import { KrongLogoMark } from "@/components/KrongLogo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ADMIN_DELETE_ROLES } from "@/lib/auth";
+import { hasAdminDeleteAccess } from "@/lib/auth";
 import {
   ConfirmDeleteModal,
   EcosystemFormModal,
@@ -176,8 +176,8 @@ export function AdminDashboard({
   initialTheme?: AdminTheme;
 }) {
   const authFetch = useAuthFetch();
-  const { hasAnyRole } = useAngkorGate();
-  const canDelete = hasAnyRole(ADMIN_DELETE_ROLES);
+  const { hasAnyRole, hasAnyPermission } = useAngkorGate();
+  const canDelete = hasAdminDeleteAccess({ hasAnyRole, hasAnyPermission });
   const [theme, setThemeState] = React.useState<AdminTheme>(initialTheme);
   const [data, setData] = React.useState<SiteDataBundle>(initialData);
 

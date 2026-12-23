@@ -83,7 +83,6 @@ export default function ForbiddenPage() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
           {isSignedIn ? (
             <SignOutButton
-              postLogoutRedirectUri="/"
               className="inline-flex h-10 items-center justify-center rounded-full bg-amber-400 px-5 text-xs font-bold text-[#070B14] transition-colors hover:bg-amber-300 cursor-pointer"
             >
               Sign Out &amp; Switch Account

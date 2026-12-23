@@ -349,7 +349,7 @@ export function StudioAdminDashboard({
                     onChange={onThemeChange}
                     variant="dark"
                   />
-                  <UserButton afterSignOutUrl="/" showRoles />
+                  <UserButton showRoles />
                 </div>
                 <button
                   type="button"
@@ -701,7 +701,7 @@ export function StudioAdminDashboard({
                   onChange={onThemeChange}
                   variant="dark"
                 />
-                <UserButton afterSignOutUrl="/" showRoles />
+                <UserButton showRoles />
                 <button
                   type="button"
                   onClick={() => setActiveTab("overview")}

@@ -623,7 +623,7 @@ export function AdminDashboard({
                         variant="dark"
                         className="mr-1"
                       />
-                      <UserButton afterSignOutUrl="/" showRoles />
+                      <UserButton showRoles />
                       {[
                         { label: "Projects", value: counts.projects },
                         { label: "Team", value: counts.team },
@@ -1090,7 +1090,7 @@ export function AdminDashboard({
                     onChange={handleThemeChange}
                     variant="dark"
                   />
-                  <UserButton afterSignOutUrl="/" showRoles />
+                  <UserButton showRoles />
                   <Button
                     type="button"
                     variant="outline"

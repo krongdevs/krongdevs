@@ -1,6 +1,6 @@
 export const ANGKORGATE_COOKIE_PREFIX = "krongdevs_oidc";
 export const ANGKORGATE_OIDC_SCOPE =
-  "openid profile email roles permissions offline_access";
+  "openid profile email roles offline_access";
 
 export const DEFAULT_ANGKORGATE_URL = "https://id-angkorgate.krongdevs.org";
 export const DEFAULT_ANGKORGATE_CONSOLE_URL =

@@ -28,9 +28,15 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import {
+  useAngkorGate,
+  useAuthFetch,
+  UserButton,
+} from "@angkorgate/nextjs";
 import { KrongLogoMark } from "@/components/KrongLogo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ADMIN_DELETE_ROLES } from "@/lib/auth";
 import {
   ConfirmDeleteModal,
   EcosystemFormModal,
@@ -169,6 +175,9 @@ export function AdminDashboard({
   initialData: SiteDataBundle;
   initialTheme?: AdminTheme;
 }) {
+  const authFetch = useAuthFetch();
+  const { hasAnyRole } = useAngkorGate();
+  const canDelete = hasAnyRole(ADMIN_DELETE_ROLES);
   const [theme, setThemeState] = React.useState<AdminTheme>(initialTheme);
   const [data, setData] = React.useState<SiteDataBundle>(initialData);
 
@@ -252,7 +261,7 @@ export function AdminDashboard({
     const next = { ...data.showcaseLayout, ...patch };
     setData((prev) => ({ ...prev, showcaseLayout: next }));
     try {
-      const res = await fetch("/api/layout", {
+      const res = await authFetch("/api/layout", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(next),
@@ -299,7 +308,7 @@ export function AdminDashboard({
     setFormError(null);
 
     try {
-      const res = await fetch(url, {
+      const res = await authFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -327,7 +336,7 @@ export function AdminDashboard({
 
     setDeleting(true);
     try {
-      const res = await fetch(`${endpoint}/${deleteTarget.id}`, {
+      const res = await authFetch(`${endpoint}/${deleteTarget.id}`, {
         method: "DELETE",
       });
       if (!res.ok) {
@@ -347,7 +356,7 @@ export function AdminDashboard({
 
   const toggleProjectFeatured = async (project: DynamicProject) => {
     try {
-      const res = await fetch(`/api/projects/${project.id}`, {
+      const res = await authFetch(`/api/projects/${project.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ featured: !project.featured }),
@@ -371,7 +380,7 @@ export function AdminDashboard({
     );
     const nextStatus = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
     try {
-      const res = await fetch(`/api/projects/${project.id}`, {
+      const res = await authFetch(`/api/projects/${project.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: nextStatus }),
@@ -490,6 +499,7 @@ export function AdminDashboard({
         onRequestDelete={setDeleteTarget}
         onToggleProjectFeatured={toggleProjectFeatured}
         onCycleProjectStatus={cycleProjectStatus}
+        canDelete={canDelete}
       />
     ) : (
     <div className="min-h-screen w-full bg-slate-100 dark:bg-[#050811] text-slate-900 dark:text-slate-50 flex flex-col md:flex-row">
@@ -613,6 +623,7 @@ export function AdminDashboard({
                         variant="dark"
                         className="mr-1"
                       />
+                      <UserButton afterSignOutUrl="/" showRoles />
                       {[
                         { label: "Projects", value: counts.projects },
                         { label: "Team", value: counts.team },
@@ -1079,6 +1090,7 @@ export function AdminDashboard({
                     onChange={handleThemeChange}
                     variant="dark"
                   />
+                  <UserButton afterSignOutUrl="/" showRoles />
                   <Button
                     type="button"
                     variant="outline"
@@ -1230,12 +1242,15 @@ export function AdminDashboard({
                               </a>
                               <RowActions
                                 onEdit={() => openEdit("projects", project.id)}
-                                onDelete={() =>
-                                  setDeleteTarget({
-                                    tab: "projects",
-                                    id: project.id,
-                                    label: project.name,
-                                  })
+                                onDelete={
+                                  canDelete
+                                    ? () =>
+                                        setDeleteTarget({
+                                          tab: "projects",
+                                          id: project.id,
+                                          label: project.name,
+                                        })
+                                    : undefined
                                 }
                               />
                             </div>
@@ -1276,12 +1291,15 @@ export function AdminDashboard({
                             </div>
                             <RowActions
                               onEdit={() => openEdit("team", member.id)}
-                              onDelete={() =>
-                                setDeleteTarget({
-                                  tab: "team",
-                                  id: member.id,
-                                  label: member.name,
-                                })
+                              onDelete={
+                                canDelete
+                                  ? () =>
+                                      setDeleteTarget({
+                                        tab: "team",
+                                        id: member.id,
+                                        label: member.name,
+                                      })
+                                  : undefined
                               }
                             />
                           </div>
@@ -1321,12 +1339,15 @@ export function AdminDashboard({
                             </div>
                             <RowActions
                               onEdit={() => openEdit("pillars", pillar.id)}
-                              onDelete={() =>
-                                setDeleteTarget({
-                                  tab: "pillars",
-                                  id: pillar.id,
-                                  label: pillar.title,
-                                })
+                              onDelete={
+                                canDelete
+                                  ? () =>
+                                      setDeleteTarget({
+                                        tab: "pillars",
+                                        id: pillar.id,
+                                        label: pillar.title,
+                                      })
+                                  : undefined
                               }
                             />
                           </div>
@@ -1361,12 +1382,15 @@ export function AdminDashboard({
                             </div>
                             <RowActions
                               onEdit={() => openEdit("ecosystem", item.id)}
-                              onDelete={() =>
-                                setDeleteTarget({
-                                  tab: "ecosystem",
-                                  id: item.id,
-                                  label: item.label,
-                                })
+                              onDelete={
+                                canDelete
+                                  ? () =>
+                                      setDeleteTarget({
+                                        tab: "ecosystem",
+                                        id: item.id,
+                                        label: item.label,
+                                      })
+                                  : undefined
                               }
                             />
                           </div>
@@ -1395,12 +1419,15 @@ export function AdminDashboard({
                             </div>
                             <RowActions
                               onEdit={() => openEdit("faqs", faq.id)}
-                              onDelete={() =>
-                                setDeleteTarget({
-                                  tab: "faqs",
-                                  id: faq.id,
-                                  label: faq.question,
-                                })
+                              onDelete={
+                                canDelete
+                                  ? () =>
+                                      setDeleteTarget({
+                                        tab: "faqs",
+                                        id: faq.id,
+                                        label: faq.question,
+                                      })
+                                  : undefined
                               }
                             />
                           </div>
@@ -1488,7 +1515,7 @@ function RowActions({
   onDelete,
 }: {
   onEdit: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }) {
   return (
     <div className="flex items-center gap-2 shrink-0">
@@ -1502,16 +1529,18 @@ function RowActions({
         <Pencil className="h-3.5 w-3.5" />
         Edit
       </Button>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={onDelete}
-        className="h-8 gap-1.5 rounded-full border-red-500/25 px-3 text-xs text-red-700 dark:text-red-300 hover:border-red-500/50 hover:bg-red-500/15 hover:text-red-200"
-      >
-        <Trash2 className="h-3.5 w-3.5" />
-        Remove
-      </Button>
+      {onDelete && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onDelete}
+          className="h-8 gap-1.5 rounded-full border-red-500/25 px-3 text-xs text-red-700 dark:text-red-300 hover:border-red-500/50 hover:bg-red-500/15 hover:text-red-200"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          Remove
+        </Button>
+      )}
     </div>
   );
 }

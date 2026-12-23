@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getShowcaseLayout, saveShowcaseLayout } from "@/lib/queries";
 import { handleApiError, revalidateSite } from "@/lib/api-helpers";
+import { withAdminWriteAuth } from "@/lib/server-auth";
 import { getZodErrorMessage, showcaseLayoutSchema } from "@/lib/validation";
 
 export async function GET() {
@@ -12,7 +13,7 @@ export async function GET() {
   }
 }
 
-export async function PATCH(request: Request) {
+export const PATCH = withAdminWriteAuth(async (request) => {
   try {
     const body = await request.json();
     const parsed = showcaseLayoutSchema.safeParse(body);
@@ -30,4 +31,4 @@ export async function PATCH(request: Request) {
   } catch (error) {
     return handleApiError(error);
   }
-}
+});

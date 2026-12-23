@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Noto_Sans_Khmer } from "next/font/google";
+import { AngkorGateProvider } from "@angkorgate/nextjs";
 import { ColorModeProvider } from "@/components/ColorModeContext";
+import {
+  ANGKORGATE_COOKIE_PREFIX,
+  DEFAULT_ANGKORGATE_CLIENT_ID,
+  DEFAULT_ANGKORGATE_CONSOLE_URL,
+  DEFAULT_ANGKORGATE_URL,
+} from "@/lib/auth";
 import { COLOR_MODE_INIT_SCRIPT } from "@/lib/color-mode";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
@@ -125,7 +132,25 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col selection:bg-amber-500/25 selection:text-amber-900 dark:selection:text-amber-200">
-        <ColorModeProvider>{children}</ColorModeProvider>
+        <ColorModeProvider>
+          <AngkorGateProvider
+            clientId={
+              process.env.NEXT_PUBLIC_ANGKORGATE_CLIENT_ID ||
+              DEFAULT_ANGKORGATE_CLIENT_ID
+            }
+            baseUrl={
+              process.env.NEXT_PUBLIC_ANGKORGATE_URL ||
+              DEFAULT_ANGKORGATE_URL
+            }
+            consoleUrl={
+              process.env.NEXT_PUBLIC_ANGKORGATE_CONSOLE_URL ||
+              DEFAULT_ANGKORGATE_CONSOLE_URL
+            }
+            cookiePrefix={ANGKORGATE_COOKIE_PREFIX}
+          >
+            {children}
+          </AngkorGateProvider>
+        </ColorModeProvider>
       </body>
     </html>
   );

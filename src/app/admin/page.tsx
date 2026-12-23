@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { ADMIN_THEME_COOKIE, parseAdminTheme } from "@/lib/admin-theme";
+import { requireAdminAuth } from "@/lib/server-auth";
 import { getSiteDataBundle } from "@/lib/queries";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ async function DynamicAdminContent({
   searchParams: Promise<{ theme?: string | string[] }>;
 }) {
   await connection();
+  await requireAdminAuth();
   const [initialData, cookieStore, resolvedSearchParams] = await Promise.all([
     getSiteDataBundle(),
     cookies(),

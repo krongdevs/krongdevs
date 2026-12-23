@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { ProjectsBentoGrid } from "@/components/ProjectsBentoGrid";
 import { Button } from "@/components/ui/button";
+import { useAuthFetch } from "@angkorgate/nextjs";
 import type { DynamicProject } from "@/lib/queries";
 import {
   DEFAULT_SHOWCASE_LAYOUT,
@@ -76,6 +77,7 @@ export function LayoutDesigner({
   initialLayout: ShowcaseLayoutInput;
   onSaved: (saved: ShowcaseLayoutInput) => void;
 }) {
+  const authFetch = useAuthFetch();
   const [draft, setDraft] = React.useState<ShowcaseLayoutInput>(initialLayout);
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -93,7 +95,7 @@ export function LayoutDesigner({
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/layout", {
+      const res = await authFetch("/api/layout", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(draft),

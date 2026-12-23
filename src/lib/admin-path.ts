@@ -1,4 +1,4 @@
-export const DEFAULT_ADMIN_PATH = "/kd-console-9m4p";
+export const DEFAULT_ADMIN_PATH = "/manage";
 
 export function getAdminPath(): string {
   const raw = process.env.ADMIN_PATH?.trim();

@@ -5,6 +5,7 @@
     "": {
       "name": "krongdevs",
       "dependencies": {
+        "@angkorgate/nextjs": "^0.8.8",
         "@prisma/client": "6",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -33,6 +34,10 @@
   },
   "packages": {
     "@alloc/quick-lru": ["@alloc/quick-lru@5.3.0", "", {}, "sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA=="],
+
+    "@angkorgate/nextjs": ["@angkorgate/nextjs@0.8.8", "", { "dependencies": { "@angkorgate/react": "^0.8.8" }, "peerDependencies": { "next": ">=14.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-N+qmIInkgYjvQLa1o82j0Upl7s5BIl8xXWe+eSgmH4eEnewyOhedfD4SibFSiFsd6O76O4Uu3NE/1/+gzXn1kA=="],
+
+    "@angkorgate/react": ["@angkorgate/react@0.8.8", "", { "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-x4/2xkHcJapgM3uSC9KE1/1LpmBOJM8wBqQqUc9w/CItkKu7sTun6oVmGlLoOVJBsIPEZbK/c7lRlfZXcm8EMQ=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.20", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.20", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA=="],
 

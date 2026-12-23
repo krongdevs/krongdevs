@@ -22,6 +22,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { UserButton } from "@angkorgate/nextjs";
 import { KrongLogoMark } from "@/components/KrongLogo";
 import { LayoutDesigner } from "@/components/admin/LayoutDesigner";
 import { AdminThemeToggle } from "@/components/admin/AdminThemeToggle";
@@ -71,6 +72,7 @@ export interface StudioAdminDashboardProps {
   }) => void;
   onToggleProjectFeatured: (project: DynamicProject) => void;
   onCycleProjectStatus: (project: DynamicProject) => void;
+  canDelete: boolean;
 }
 
 export function StudioAdminDashboard({
@@ -90,6 +92,7 @@ export function StudioAdminDashboard({
   onRequestDelete,
   onToggleProjectFeatured,
   onCycleProjectStatus,
+  canDelete,
 }: StudioAdminDashboardProps) {
   const counts: Record<AdminCrudTabId, number> = {
     projects: data.projects.length,
@@ -346,6 +349,7 @@ export function StudioAdminDashboard({
                     onChange={onThemeChange}
                     variant="dark"
                   />
+                  <UserButton afterSignOutUrl="/" showRoles />
                 </div>
                 <button
                   type="button"
@@ -697,6 +701,7 @@ export function StudioAdminDashboard({
                   onChange={onThemeChange}
                   variant="dark"
                 />
+                <UserButton afterSignOutUrl="/" showRoles />
                 <button
                   type="button"
                   onClick={() => setActiveTab("overview")}
@@ -837,12 +842,15 @@ export function StudioAdminDashboard({
                             </a>
                             <StudioRowActions
                               onEdit={() => onOpenEdit("projects", project.id)}
-                              onDelete={() =>
-                                onRequestDelete({
-                                  tab: "projects",
-                                  id: project.id,
-                                  label: project.name,
-                                })
+                              onDelete={
+                                canDelete
+                                  ? () =>
+                                      onRequestDelete({
+                                        tab: "projects",
+                                        id: project.id,
+                                        label: project.name,
+                                      })
+                                  : undefined
                               }
                             />
                           </div>
@@ -880,12 +888,15 @@ export function StudioAdminDashboard({
                           </div>
                           <StudioRowActions
                             onEdit={() => onOpenEdit("team", member.id)}
-                            onDelete={() =>
-                              onRequestDelete({
-                                tab: "team",
-                                id: member.id,
-                                label: member.name,
-                              })
+                            onDelete={
+                              canDelete
+                                ? () =>
+                                    onRequestDelete({
+                                      tab: "team",
+                                      id: member.id,
+                                      label: member.name,
+                                    })
+                                : undefined
                             }
                           />
                         </div>
@@ -922,12 +933,15 @@ export function StudioAdminDashboard({
                           </div>
                           <StudioRowActions
                             onEdit={() => onOpenEdit("pillars", pillar.id)}
-                            onDelete={() =>
-                              onRequestDelete({
-                                tab: "pillars",
-                                id: pillar.id,
-                                label: pillar.title,
-                              })
+                            onDelete={
+                              canDelete
+                                ? () =>
+                                    onRequestDelete({
+                                      tab: "pillars",
+                                      id: pillar.id,
+                                      label: pillar.title,
+                                    })
+                                : undefined
                             }
                           />
                         </div>
@@ -962,12 +976,15 @@ export function StudioAdminDashboard({
                           </div>
                           <StudioRowActions
                             onEdit={() => onOpenEdit("ecosystem", item.id)}
-                            onDelete={() =>
-                              onRequestDelete({
-                                tab: "ecosystem",
-                                id: item.id,
-                                label: item.label,
-                              })
+                            onDelete={
+                              canDelete
+                                ? () =>
+                                    onRequestDelete({
+                                      tab: "ecosystem",
+                                      id: item.id,
+                                      label: item.label,
+                                    })
+                                : undefined
                             }
                           />
                         </div>
@@ -996,12 +1013,15 @@ export function StudioAdminDashboard({
                           </div>
                           <StudioRowActions
                             onEdit={() => onOpenEdit("faqs", faq.id)}
-                            onDelete={() =>
-                              onRequestDelete({
-                                tab: "faqs",
-                                id: faq.id,
-                                label: faq.question,
-                              })
+                            onDelete={
+                              canDelete
+                                ? () =>
+                                    onRequestDelete({
+                                      tab: "faqs",
+                                      id: faq.id,
+                                      label: faq.question,
+                                    })
+                                : undefined
                             }
                           />
                         </div>
@@ -1147,7 +1167,7 @@ function StudioRowActions({
   onDelete,
 }: {
   onEdit: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }) {
   return (
     <div className="flex items-center gap-2 shrink-0">
@@ -1159,14 +1179,16 @@ function StudioRowActions({
         <Pencil className="h-3.5 w-3.5" />
         Edit
       </button>
-      <button
-        type="button"
-        onClick={onDelete}
-        className="inline-flex h-8 items-center gap-1.5 rounded-full border border-red-500/25 bg-red-500/10 px-3 text-xs font-semibold text-red-700 dark:text-red-300 transition-colors hover:border-red-500/50 hover:bg-red-500/20 hover:text-red-200 cursor-pointer"
-      >
-        <Trash2 className="h-3.5 w-3.5" />
-        Remove
-      </button>
+      {onDelete && (
+        <button
+          type="button"
+          onClick={onDelete}
+          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-red-500/25 bg-red-500/10 px-3 text-xs font-semibold text-red-700 dark:text-red-300 transition-colors hover:border-red-500/50 hover:bg-red-500/20 hover:text-red-200 cursor-pointer"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          Remove
+        </button>
+      )}
     </div>
   );
 }

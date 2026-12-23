@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getFaqItems } from "@/lib/queries";
 import { handleApiError, revalidateSite } from "@/lib/api-helpers";
+import { withAdminWriteAuth } from "@/lib/server-auth";
 import { faqInputSchema, getZodErrorMessage } from "@/lib/validation";
 
 export async function GET() {
@@ -13,7 +14,7 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
+export const POST = withAdminWriteAuth(async (request) => {
   try {
     const body = await request.json();
     const parsed = faqInputSchema.safeParse(body);
@@ -31,4 +32,4 @@ export async function POST(request: Request) {
   } catch (error) {
     return handleApiError(error);
   }
-}
+});
